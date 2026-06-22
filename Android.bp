@@ -166,6 +166,7 @@ android_library {
         "framework-virtualization.stubs.system",
         "telephony-common",
         "ims-common",
+        "oplus-fwk",
     ],
     flags_packages: [
         "accessibility_flags",
