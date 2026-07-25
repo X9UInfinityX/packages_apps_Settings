@@ -160,7 +160,7 @@
     <string name="wellbeing_title">Digital wellbeing</string>
     <string name="wellbeing_summary">Digital wellbeing and parental controls</string>
 
-     <!-- Blurs -->
+    <!-- Blurs -->
     <string name="window_blurs">Allow window-level blurs</string>
 
     <!-- WiFi Hotspot -->
@@ -183,4 +183,11 @@
     <!-- Blur intensity -->
     <string name="blur_intensity_title">Blur intensity</string>
     <string name="blur_intensity_summary" formatted="false">Control the intensity of blur effects throughout the system.\n0% = no blur, 100% = system default, 200% = double intensity.</string>
+
+    <string name="haptic_profile_title">Haptic profile</string>
+    <string name="haptic_profile_richtap">Richtap</string>
+    <string name="haptic_profile_crisp">Crisp</string>
+    <string name="haptic_profile_gentle">Gentle</string>
+    <string name="haptic_profile_op15def">OnePlus 15 default</string>
+    <string name="haptic_profile_op15soft">OnePlus 15 soft</string>
 </resources>
