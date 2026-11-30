@@ -6,6 +6,11 @@
 
     <original-package android:name="com.android.settings"/>
 
+    <queries>
+        <package android:name="com.oplus.melody" />
+        <provider android:authorities="com.oplus.melody.providers.MelodyProvider" />
+    </queries>
+
     <!-- Permissions for reading or writing battery-related data. -->
     <permission
         android:name="com.android.settings.BATTERY_DATA"
@@ -158,6 +163,9 @@
     <uses-permission android:name="android.permission.CONTROL_SIM_AUTO_PIN_MANAGEMENT" />
     <uses-permission android:name="android.permission.MANAGE_COMPUTER_CONTROL_CONSENT" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- App lock -->
+    <uses-permission android:name="android.permission.MANAGE_APP_LOCK" />
 
     <application
             android:name=".SettingsApplication"
@@ -3383,6 +3391,26 @@
             <meta-data android:name="com.android.settings.icon_tintable" android:value="true" />
         </activity>
 
+        <activity android:name=".security.DuressPasswordMainActivity"
+            android:excludeFromRecents="true"
+            android:theme="@style/GlifTheme.Light"
+            android:permission="android.permission.MANAGE_SAFETY_CENTER"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="com.android.settings.DURESS_PASSWORD_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                       android:value="@string/menu_key_safety_center"/>
+        </activity>
+
+        <activity android:name=".security.DuressPasswordSetupActivity"
+            android:excludeFromRecents="true"
+            android:theme="@style/GlifTheme.Light"
+            android:exported="false" />
+
         <activity android:name=".biometrics.fingerprint.FingerprintEnrollSuggestionActivity"
             android:exported="true"
             android:icon="@drawable/ic_suggestion_fingerprint">
@@ -6489,6 +6517,74 @@
             </intent-filter>
             <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
                        android:value="com.infinity.settings.display.refreshrate.ScreenRefreshRateFragment"/>
+        </activity>
+
+        <!-- App lock -->
+        <activity android:name=".security.applock.AppLockCredentialActivity"
+            android:exported="false"
+            android:permission="android.permission.MANAGE_APP_LOCK"
+            android:excludeFromRecents="true"
+            android:stateNotNeeded="true"
+            android:taskAffinity="com.android.settings.applock"
+            android:launchMode="singleInstance"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.app.action.UNLOCK_APP" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".security.applock.AppLockSubSettings"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity="com.android.settings.applock"
+            android:launchMode="singleTask" />
+
+        <!-- OPlus privacy password entry points used by stock Private Safe/FileEncryption. -->
+        <provider
+            android:name="com.oplus.settings.privacy.PrivacyStateProvider"
+            android:authorities="oplus.provider.settings.PrivacyStateProvider"
+            android:permission="oplus.permission.OPLUS_COMPONENT_SAFE"
+            android:exported="true"
+            android:multiprocess="false"
+            android:grantUriPermissions="true" />
+
+        <activity
+            android:name="com.oplus.settings.privacy.ChooseGenericPrivacy"
+            android:permission="oplus.permission.OPLUS_COMPONENT_SAFE"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="oplus.intent.action.settings.PRIVACY_PWD_CHOOSE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.oplus.settings.privacy.PrivacyPasswordActivity"
+            android:permission="oplus.permission.OPLUS_COMPONENT_SAFE"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="oplus.intent.action.settings.PRIVACY_PWD_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.oplus.settings.privacy.ConfirmGenericPrivacy"
+            android:permission="oplus.permission.OPLUS_COMPONENT_SAFE"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="oplus.intent.action.settings.PRIVACY_PWD_CONFIRM" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
     </application>
